@@ -26,6 +26,7 @@ from rag_engine import (
     TURN_STOP_MARKERS,
     build_gemma2_prompt,
     build_system_prompt,
+    capitalize_leading_char,
     clean_model_reply,
     detect_language,
     get_live_time_payload,
@@ -736,6 +737,8 @@ async def chat_stream(req: ChatRequest, request: Request):
                                             continue
                                     if caps_guard_active:
                                         continue
+                                    if sent_len == 0:
+                                        accumulated = capitalize_leading_char(accumulated, lang=lang)
                                     safe_end = _safe_flush_index(accumulated, sent_len, stop_prefixes=active_stop_prefixes)
                                     if safe_end > sent_len:
                                         to_send = accumulated[sent_len:safe_end]
@@ -784,6 +787,8 @@ async def chat_stream(req: ChatRequest, request: Request):
                                     continue
                             if caps_guard_active:
                                 continue
+                            if sent_len == 0:
+                                accumulated = capitalize_leading_char(accumulated, lang=lang)
                             safe_end = _safe_flush_index(accumulated, sent_len, stop_prefixes=active_stop_prefixes)
                             if safe_end > sent_len:
                                 to_send = accumulated[sent_len:safe_end]

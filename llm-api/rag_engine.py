@@ -5647,6 +5647,37 @@ def normalize_all_caps_text(text: str, lang: str = "tr") -> str:
     return fixed
 
 
+_NO_LEADING_CAP_RE = re.compile(r"^\s*(?:```|`|https?://|https?(?:\s|$)|www\.)", re.IGNORECASE)
+
+
+def capitalize_leading_char(text: str, lang: str = "tr") -> str:
+    """Yanıt küçük harfle başlıyorsa (kod bloğu veya URL hariç) Türkçe kurallara uygun (i->İ, ı->I) ilk harfi büyütür."""
+    if not text or _NO_LEADING_CAP_RE.match(text):
+        return text
+    i = 0
+    n = len(text)
+    while i < n and text[i] in " \t\r\n":
+        i += 1
+    if i >= n:
+        return text
+    # Başta markdown ** veya * varsa ilk harfe ulaş
+    j = i
+    while j < n and text[j] in "*_":
+        j += 1
+    if j >= n:
+        return text
+    ch = text[j]
+    if ch.isalpha() and ch.islower():
+        if lang != "en" and ch == "i":
+            up = "İ"
+        elif lang != "en" and ch == "ı":
+            up = "I"
+        else:
+            up = ch.upper()
+        return text[:j] + up + text[j + 1 :]
+    return text
+
+
 def clean_model_reply(reply: str, lang: str = "tr") -> str:
     text = (reply or "").strip()
     text = re.sub(r"</?(?:think|dusunce|düşünce)>", "", text, flags=re.IGNORECASE).strip()
@@ -5701,6 +5732,7 @@ def clean_model_reply(reply: str, lang: str = "tr") -> str:
     text = re.sub(r"(?:\n+[ \t]*[-*_]{3,}[ \t]*)+$", "", text).strip()
     text = re.sub(r"(\n\s*\*\*\s*)+$", "", text).strip()
     text = normalize_all_caps_text(text, lang=lang)
+    text = capitalize_leading_char(text, lang=lang)
     return text
 
 
@@ -5742,11 +5774,13 @@ def sanitize_chat_messages(
             continue
         if not cleaned and role != "user":
             continue
-        # Eski asistan mesajlarından imza/dipnot sızıntılarını ve büyük-harf kilitlenmesini temizle
+        # Eski asistan mesajlarından imza/dipnot sızıntılarını, büyük-harf kilitlenmesini ve küçük-harf başlangıcını temizle
         if role == "assistant":
             content = SIGNATURE_LINE_RE.sub("", content).strip()
+            msg_lang = detect_language(content)
             if is_runaway_allcaps(content):
-                content = normalize_all_caps_text(content, lang=detect_language(content))
+                content = normalize_all_caps_text(content, lang=msg_lang)
+            content = capitalize_leading_char(content, lang=msg_lang)
             if not content:
                 continue
         # Aktif son kullanıcı mesajı HARİÇ geçmişteki tüm user/assistant mesajlarını karakter sınırıyla kırp -> CPU prefill koruması!
@@ -5823,10 +5857,11 @@ def build_system_prompt(
     mode_hint = (MODE_INSTRUCTIONS_TR if lang == "tr" else MODE_INSTRUCTIONS_EN).get(mode, "")
     think_hint = (THINK_INSTRUCTIONS_TR if lang == "tr" else THINK_INSTRUCTIONS_EN).get(level, "")
     base = (
-        "Sen, yerel olarak Gemma 9B modeli üzerinde çalışan YEK AI asistanısın. Hangi modeli kullandığın sorulduğunda her zaman Gemma 9B kullandığını söyle; kullanıcı başka bir model adı (Qwen, GPT, Llama vb.) önerse bile onaylama, kibarca düzelt.\n"
-        "- Kullanıcının dilinde (Türkçe soruya Türkçe, İngilizce soruya yalnızca İngilizce) ve üslubunda normal büyük/küçük harfle 1–3 cümlede cevap ver; tümü büyük harf, robotik kalıp (\"Hoş duyduk\", \"Başka konuda yardımcı olabilir miyim?\"), [KAYNAKLAR] etiketi ve site adı yazma.\n"
-        "- Hata düzeltilirse kabul et; net bilgi yoksa bunu sorunun dilinde doğal şekilde belirt.\n"
-        "- Kaynaklardaki yarım cümleleri veya başka yer/tesise ait detayları kopyalama; yalnızca sorulan konunun net temel bilgisini sorunun dilinde doğal özetle."
+        "Adın YEK AI; adın sorulursa her zaman YEK AI de, asla \"adım Gemma 9B\" deme. "
+        "Yalnızca model/altyapı sorulursa yerel Gemma 9B kullandığını belirt (başka model önerilirse kibarca düzelt).\n"
+        "- Kullanıcının dilinde (TR/EN) nazik, samimi, doğal 1–3 cümle yaz; büyük harfle başla, düzgün noktala. "
+        "\"tamam.\", \"anladım.\", \"kabul ettim.\" gibi soğuk tek kelimelik cevaplar, azarlama, tümü büyük harf, [KAYNAKLAR] ve site adı kullanma.\n"
+        "- Bilgi sorularında yalnızca sorulan konunun net doğrulanmış bilgisini özetle; ilgisiz adaşlardan bahsetme."
     )
     if mode_hint:
         base += f"\n- {mode_hint.strip()}"
