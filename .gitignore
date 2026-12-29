@@ -1,0 +1,40 @@
+# Güvenlik: Anahtar, sertifika ve ortam dosyaları ASLA commit edilmez
+*.pem
+*.key
+*.crt
+*.p12
+.env
+.env.*
+
+# Python sanal ortamları ve önbellekler
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Büyük model ağırlıkları, kontrol noktaları ve yerel veritabanları
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.db
+*.sqlite
+*.sqlite3
+models/
+whisper_cache/
+checkpoints/
+adapters/
+merged_model*/
+
+# Yerel geliştirme kısayolları ve basılı rapor çıktıları
+Dockerfile.fast
+YZO205_Proje_Raporu_*
+*.log
+.DS_Store
+Thumbs.db

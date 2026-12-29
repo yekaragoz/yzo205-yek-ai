@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YEK AI — Akıllı Yapay Zeka Asistanı & Medya Stüdyosu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='55%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23132a3a'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239f1239'/%3E%3Cstop offset='60%25' stop-color='%23e11d48'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='60%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23b)'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='url(%23r)' stroke-width='2.4'/%3E%3Cpath d='M15.5 25 C16.5 13,33 8.5,48.5 15 C45 20.5,34.5 23.5,15.5 25 Z' fill='url(%23c)'/%3E%3Cpath d='M17 23.8 C24 16.5,38 14.5,50 18.5 C44 23.5,31 25.5,17 23.8 Z' fill='url(%23g)'/%3E%3Cpath d='M21.5 16.2 C29 11.8,39.5 11.8,46.8 15.6' fill='none' stroke='%2322d3ee' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M19 26.5 L42.5 25 C46.5 27.5,49 32.5,45.2 36.2 C47.5 39,44 44.5,36.5 46 C27.5 47.5,20.5 42.5,19 34.5 Z' fill='%23fffbeb'/%3E%3Ccircle cx='35' cy='33.2' r='5.5' fill='%23090d16'/%3E%3Ccircle cx='35' cy='33.2' r='3' fill='none' stroke='%2322d3ee' stroke-width='1.5'/%3E%3Ccircle cx='36.6' cy='31.5' r='1.5' fill='%23fde047'/%3E%3Cpath d='M21.5 40.5 C23.5 51.5,36.5 55.5,47.5 46.5 C41.5 48.2,33 47.5,27 41.5 Z' fill='%231e1b4b' stroke='url(%23r)' stroke-width='1.3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/style.css?v=24" />
+</head>
+<body>
+  <!-- Paylaşılan Karagöz YEK AI SVG Gradyan Tanımları (display:none kullanılmaz) -->
+  <svg id="karagozDefs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <linearGradient id="kgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e1b4b" />
+        <stop offset="52%" stop-color="#0f172a" />
+        <stop offset="100%" stop-color="#132a3a" />
+      </linearGradient>
+      <linearGradient id="kgRing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047" />
+        <stop offset="50%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#22d3ee" />
+      </linearGradient>
+      <linearGradient id="kgCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9f1239" />
+        <stop offset="58%" stop-color="#e11d48" />
+        <stop offset="100%" stop-color="#f97316" />
+      </linearGradient>
+      <linearGradient id="kgGold" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="58%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#d97706" />
+      </linearGradient>
+      <linearGradient id="kgFace" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="68%" stop-color="#f8fafc" />
+        <stop offset="100%" stop-color="#fde68a" />
+      </linearGradient>
+      <linearGradient id="kgBeard" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f172a" />
+        <stop offset="55%" stop-color="#1e1b4b" />
+        <stop offset="100%" stop-color="#115e59" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="app-shell">
+    <!-- Mobil menü arka planı -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- SOL KENAR ÇUBUĞU -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <button type="button" id="sidebarLogoBtn" class="brand-logo brand-logo-btn" aria-label="Menüyü Gizle" title="Menüyü Gizle">
+          <svg class="yek-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="YEK AI Karagöz Amblemi">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kgBg)" />
+            <circle cx="32" cy="32" r="27" fill="none" stroke="url(#kgRing)" stroke-width="2.1" />
+            <circle cx="32" cy="32" r="23.5" fill="none" stroke="rgba(34,211,238,0.25)" stroke-width="0.9" stroke-dasharray="3 3" />
+            <path d="M15.5 25 C16.5 13, 33 8.5, 48.5 15 C45 20.5, 34.5 23.5, 15.5 25 Z" fill="url(#kgCrimson)" />
+            <path d="M17 23.8 C24 16.5, 38 14.5, 50 18.5 C44 23.5, 31 25.5, 17 23.8 Z" fill="url(#kgGold)" />
+            <path d="M21.5 16.2 C29 11.8, 39.5 11.8, 46.8 15.6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+            <polygon points="48.5,12.5 51,15 48.5,17.5 46,15" fill="#fde047" />
+            <path d="M19 26.5 L42.5 25 C46.5 27.5, 49 32.5, 45.2 36.2 C47.5 39, 44 44.5, 36.5 46 C27.5 47.5, 20.5 42.5, 19 34.5 Z" fill="url(#kgFace)" />
+            <path d="M27.5 30.2 C31 27.2, 39 27.2, 42.2 30.8" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="35" cy="33.2" r="5.3" fill="#090d16" />
+            <circle cx="35" cy="33.2" r="3" fill="none" stroke="#22d3ee" stroke-width="1.35" />
+            <circle cx="36.6" cy="31.5" r="1.45" fill="#fde047" />
+            <circle cx="33.2" cy="34.8" r="0.7" fill="#ffffff" />
+            <path d="M21.5 40.5 C23.5 51.5, 36.5 55.5, 47.5 46.5 C41.5 48.2, 33 47.5, 27 41.5 Z" fill="url(#kgBeard)" stroke="url(#kgRing)" stroke-width="1.15" />
+          </svg>
+        </button>
+        <div class="brand-text">
+          <h1 class="brand-wordmark">YEK <span>AI</span></h1>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn" title="Menüyü Gizle">✕</button>
+      </div>
+
+      <button id="newChatBtn" class="primary-btn full-width">
+        <span>＋</span> Yeni Sohbet
+      </button>
+
+      <!-- Sekme Geçişi -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="chat">
+          <span>💬</span> YEK AI Sohbet
+        </button>
+        <button class="nav-tab" data-view="studio">
+          <span>🎨</span> Fotoğraf & Video Stüdyosu
+        </button>
+      </nav>
+
+      <!-- Ayarlar Paneli -->
+      <div class="sidebar-section">
+        <div class="section-title">Asistan Ayarları</div>
+
+        <label class="control-label" for="modeSelect">Üslup Modu</label>
+        <select id="modeSelect" class="select-input">
+          <option value="normal">✨ Normal Asistan (Dengeli)</option>
+          <option value="academic">🎓 Akademik & Resmi</option>
+          <option value="coder">💻 Kodlama Uzmanı</option>
+          <option value="concise">⚡ Kısa & Net</option>
+        </select>
+
+        <label class="control-label" for="voiceSelect">Sesli Okuma (TTS)</label>
+        <select id="voiceSelect" class="select-input">
+          <option value="auto">🤖 Otomatik (TR/EN)</option>
+          <option value="tr_female">🎙️ Emel (Türkçe Kadın)</option>
+          <option value="tr_male">🎙️ Ahmet (Türkçe Erkek)</option>
+          <option value="en_male">🎙️ Andrew (English)</option>
+          <option value="en_female">🎙️ Jenny (English)</option>
+        </select>
+
+        <div class="toggle-row">
+          <span>🌐 Canlı Araştırma (RAG)</span>
+          <label class="switch">
+            <input type="checkbox" id="ragToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>🔊 Otomatik Sesli Yanıt</span>
+          <label class="switch">
+            <input type="checkbox" id="autoTtsToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Kayıtlı Sohbetler & Arama Geçmişi -->
+      <div class="sidebar-section history-section">
+        <div class="history-section-head">
+          <div class="section-title">Sohbet Geçmişi</div>
+          <span id="chatSearchCount" class="search-count-badge hidden"></span>
+        </div>
+        <div class="history-search-box">
+          <span class="history-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="chatSearchInput"
+            class="history-search-input"
+            placeholder="Sohbetlerde ara... (Ctrl+K)"
+            autocomplete="off"
+            aria-label="Sohbet geçmişinde ara"
+          />
+          <button type="button" id="clearChatSearchBtn" class="history-search-clear hidden" title="Aramayı Temizle">✕</button>
+        </div>
+        <div id="searchHistoryBox" class="search-history-box hidden">
+          <div class="search-history-head">
+            <span>🕒 Son Aramalar</span>
+            <button type="button" id="clearSearchHistoryBtn" class="search-history-clear-all" title="Arama geçmişini temizle">Temizle</button>
+          </div>
+          <div id="searchHistoryChips" class="search-history-chips"></div>
+        </div>
+        <div id="chatHistoryList" class="history-list"></div>
+      </div>
+
+      <!-- Canlı Durum Kartı -->
+      <div class="status-card" id="statusCard">
+        <div class="status-top">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Sistem kontrol ediliyor...</span>
+        </div>
+        <div class="status-sub" id="statusModel">Model: Yükleniyor...</div>
+        <div class="status-badges">
+          <span class="mini-badge">🎙️ STT</span>
+          <span class="mini-badge">🔊 TTS</span>
+          <span class="mini-badge">🌐 RAG v5</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="main-area">
+      <!-- Üst Çubuk -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="topbar-logo-btn" title="YEK AI Menüsünü Aç">
+            <svg class="yek-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="YEK AI Karagöz Amblemi">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kgBg)" />
+              <circle cx="32" cy="32" r="27" fill="none" stroke="url(#kgRing)" stroke-width="2.1" />
+              <circle cx="32" cy="32" r="23.5" fill="none" stroke="rgba(34,211,238,0.25)" stroke-width="0.9" stroke-dasharray="3 3" />
+              <path d="M15.5 25 C16.5 13, 33 8.5, 48.5 15 C45 20.5, 34.5 23.5, 15.5 25 Z" fill="url(#kgCrimson)" />
+              <path d="M17 23.8 C24 16.5, 38 14.5, 50 18.5 C44 23.5, 31 25.5, 17 23.8 Z" fill="url(#kgGold)" />
+              <path d="M21.5 16.2 C29 11.8, 39.5 11.8, 46.8 15.6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+              <polygon points="48.5,12.5 51,15 48.5,17.5 46,15" fill="#fde047" />
+              <path d="M19 26.5 L42.5 25 C46.5 27.5, 49 32.5, 45.2 36.2 C47.5 39, 44 44.5, 36.5 46 C27.5 47.5, 20.5 42.5, 19 34.5 Z" fill="url(#kgFace)" />
+              <path d="M27.5 30.2 C31 27.2, 39 27.2, 42.2 30.8" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="35" cy="33.2" r="5.3" fill="#090d16" />
+              <circle cx="35" cy="33.2" r="3" fill="none" stroke="#22d3ee" stroke-width="1.35" />
+              <circle cx="36.6" cy="31.5" r="1.45" fill="#fde047" />
+              <circle cx="33.2" cy="34.8" r="0.7" fill="#ffffff" />
+              <path d="M21.5 40.5 C23.5 51.5, 36.5 55.5, 47.5 46.5 C41.5 48.2, 33 47.5, 27 41.5 Z" fill="url(#kgBeard)" stroke="url(#kgRing)" stroke-width="1.15" />
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <span id="activeViewTitle" class="topbar-brand-title">YEK AI Sohbet</span>
+            <span class="pill-badge" id="activeModePill">Normal</span>
+          </div>
+          <div id="liveClockPill" class="live-clock-pill" title="Canlı Türkiye Tarih ve Saati (TSİ / UTC+3)">
+            <span class="live-clock-dot" aria-hidden="true"></span>
+            <span id="liveClockDate" class="live-clock-date"></span>
+            <span class="live-clock-sep">•</span>
+            <span id="liveClockTime" class="live-clock-time">--:--:--</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="appearance-wrap">
+            <button type="button" id="appearanceBtn" class="ghost-btn appearance-btn" aria-haspopup="true" aria-expanded="false" title="Tema, Renk ve Parlaklık Ayarları">
+              <span>🎨</span><span class="btn-label">Görünüm</span>
+            </button>
+            <div id="appearancePopover" class="appearance-popover hidden" role="dialog" aria-label="Görünüm Ayarları">
+              <div class="ap-section">
+                <div class="ap-label">Tema Modu</div>
+                <button type="button" id="themeToggleBtn" class="ap-theme-btn" title="Açık / Koyu Tema">☀️ Aydınlık Moda Geç</button>
+              </div>
+              <div class="ap-section">
+                <div class="ap-label">Vurgu Rengi</div>
+                <div class="accent-swatches" id="accentSwatches" title="Tema Rengi">
+                  <button type="button" class="swatch-dot active" data-accent="indigo" style="--sw:#6366f1" title="İndigo (Varsayılan)"></button>
+                  <button type="button" class="swatch-dot" data-accent="gold" style="--sw:#f59e0b" title="Siyah & Altın"></button>
+                  <button type="button" class="swatch-dot" data-accent="emerald" style="--sw:#10b981" title="Zümrüt"></button>
+                  <button type="button" class="swatch-dot" data-accent="violet" style="--sw:#a855f7" title="Neon Mor"></button>
+                </div>
+              </div>
+              <div class="ap-section">
+                <div class="ap-label-row">
+                  <span class="ap-label">Parlaklık / Opaklık</span>
+                  <span id="brightnessVal" class="brightness-val">100%</span>
+                </div>
+                <div class="brightness-control" title="Ekran Parlaklığı (Göz Koruması)">
+                  <span class="brightness-icon">🔆</span>
+                  <input type="range" id="brightnessSlider" min="55" max="100" value="100" aria-label="Parlaklık" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <button id="aboutBtn" class="icon-btn" title="YEK AI Hakkında & Mimari">ℹ️</button>
+          <button id="exportChatBtn" class="ghost-btn" title="Sohbeti Markdown (.md) olarak indir">📥 <span class="btn-label">İndir</span></button>
+          <button id="clearChatBtn" class="ghost-btn" title="Mevcut sohbeti temizle">🗑️ <span class="btn-label">Temizle</span></button>
+        </div>
+      </header>
+
+      <!-- ================= SEKME 1: AI SOHBET ================= -->
+      <section id="viewChat" class="view active">
+        <!-- Canlı Karagöz Gölge Oyunu & İznik Geometrik Arka Plan Katmanı -->
+        <div class="karagoz-backdrop" aria-hidden="true">
+          <div class="kg-orb orb-ruby"></div>
+          <div class="kg-orb orb-teal"></div>
+          <div class="kg-orb orb-gold"></div>
+          <div class="kg-orb orb-indigo"></div>
+          <div class="kg-pattern"></div>
+          <svg class="kg-lanterns-svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kgArchL" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#e11d48" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="kgArchR" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="kgHaloGold" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="kgHaloTeal" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="kgHaloRuby" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Stilize Yarı Saydam Gölge Oyunu Kemerleri & Perde Çerçevesi -->
+            <path d="M0 0 L340 0 C220 28, 120 92, 0 210 Z" fill="url(#kgArchL)" />
+            <path d="M0 185 C115 80, 215 24, 345 0" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1.2" />
+            <path d="M1200 0 L860 0 C980 28, 1080 92, 1200 210 Z" fill="url(#kgArchR)" />
+            <path d="M1200 185 C1085 80, 985 24, 855 0" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="1.2" />
+
+            <!-- Sol Geometrik Sarkıt Fener 1 (Yakut & Altın) -->
+            <g class="kg-lantern sway-a">
+              <line x1="115" y1="0" x2="115" y2="74" stroke="rgba(251,191,36,0.45)" stroke-width="1.2" />
+              <circle cx="115" cy="108" r="44" fill="url(#kgHaloRuby)" />
+              <polygon points="115,74 134,104 115,138 96,104" fill="rgba(225,29,72,0.34)" stroke="rgba(251,191,36,0.58)" stroke-width="1.2" />
+              <polygon points="115,84 125,104 115,126 105,104" fill="rgba(253,224,71,0.42)" />
+              <circle cx="115" cy="144" r="2.2" fill="#fbbf24" opacity="0.65" />
+            </g>
+
+            <!-- Sol Geometrik Sarkıt Fener 2 (Turkuaz) -->
+            <g class="kg-lantern sway-b">
+              <line x1="215" y1="0" x2="215" y2="48" stroke="rgba(34,211,238,0.4)" stroke-width="1.1" />
+              <circle cx="215" cy="74" r="34" fill="url(#kgHaloTeal)" />
+              <polygon points="215,48 229,72 215,96 201,72" fill="rgba(6,182,212,0.32)" stroke="rgba(103,232,249,0.58)" stroke-width="1.1" />
+              <circle cx="215" cy="72" r="4.5" fill="#fef08a" opacity="0.65" />
+            </g>
+
+            <!-- Sağ Geometrik Sarkıt Fener 3 (Altın & Kehribar) -->
+            <g class="kg-lantern sway-b">
+              <line x1="985" y1="0" x2="985" y2="52" stroke="rgba(251,191,36,0.42)" stroke-width="1.1" />
+              <circle cx="985" cy="80" r="36" fill="url(#kgHaloGold)" />
+              <polygon points="985,52 1000,78 985,104 970,78" fill="rgba(245,158,11,0.34)" stroke="rgba(254,240,138,0.62)" stroke-width="1.15" />
+              <circle cx="985" cy="78" r="4.5" fill="#fffbeb" opacity="0.7" />
+            </g>
+
+            <!-- Sağ Geometrik Sarkıt Fener 4 (Turkuaz & Yakut) -->
+            <g class="kg-lantern sway-a">
+              <line x1="1085" y1="0" x2="1085" y2="78" stroke="rgba(34,211,238,0.45)" stroke-width="1.2" />
+              <circle cx="1085" cy="112" r="44" fill="url(#kgHaloTeal)" />
+              <polygon points="1085,78 1104,108 1085,142 1066,108" fill="rgba(14,116,144,0.38)" stroke="rgba(251,191,36,0.55)" stroke-width="1.2" />
+              <polygon points="1085,88 1095,108 1085,130 1075,108" fill="rgba(34,211,238,0.42)" />
+              <circle cx="1085" cy="148" r="2.2" fill="#22d3ee" opacity="0.65" />
+            </g>
+
+            <!-- Yumuşak Bokeh Işık Parçacıkları -->
+            <circle cx="62" cy="175" r="5" fill="#fbbf24" opacity="0.22" />
+            <circle cx="285" cy="112" r="3.5" fill="#fb7185" opacity="0.25" />
+            <circle cx="920" cy="126" r="3.5" fill="#22d3ee" opacity="0.26" />
+            <circle cx="1142" cy="182" r="5.5" fill="#f59e0b" opacity="0.22" />
+          </svg>
+        </div>
+        <!-- Metin okunabilirliğini koruyan hafif kontrast vinyeti -->
+        <div class="chat-contrast-vignette" aria-hidden="true"></div>
+
+        <div id="messagesContainer" class="messages-container">
+          <!-- Karşılama Ekranı -->
+          <div id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-orb karagoz-hero-emblem" aria-label="YEK AI Karagöz Logosu">
+              <svg class="yek-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="YEK AI Karagöz Amblemi">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kgBg)" />
+                <circle cx="32" cy="32" r="27" fill="none" stroke="url(#kgRing)" stroke-width="2.1" />
+                <circle cx="32" cy="32" r="23.5" fill="none" stroke="rgba(34,211,238,0.25)" stroke-width="0.9" stroke-dasharray="3 3" />
+                <path d="M15.5 25 C16.5 13, 33 8.5, 48.5 15 C45 20.5, 34.5 23.5, 15.5 25 Z" fill="url(#kgCrimson)" />
+                <path d="M17 23.8 C24 16.5, 38 14.5, 50 18.5 C44 23.5, 31 25.5, 17 23.8 Z" fill="url(#kgGold)" />
+                <path d="M21.5 16.2 C29 11.8, 39.5 11.8, 46.8 15.6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                <polygon points="48.5,12.5 51,15 48.5,17.5 46,15" fill="#fde047" />
+                <path d="M19 26.5 L42.5 25 C46.5 27.5, 49 32.5, 45.2 36.2 C47.5 39, 44 44.5, 36.5 46 C27.5 47.5, 20.5 42.5, 19 34.5 Z" fill="url(#kgFace)" />
+                <path d="M27.5 30.2 C31 27.2, 39 27.2, 42.2 30.8" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="35" cy="33.2" r="5.3" fill="#090d16" />
+                <circle cx="35" cy="33.2" r="3" fill="none" stroke="#22d3ee" stroke-width="1.35" />
+                <circle cx="36.6" cy="31.5" r="1.45" fill="#fde047" />
+                <circle cx="33.2" cy="34.8" r="0.7" fill="#ffffff" />
+                <path d="M21.5 40.5 C23.5 51.5, 36.5 55.5, 47.5 46.5 C41.5 48.2, 33 47.5, 27 41.5 Z" fill="url(#kgBeard)" stroke="url(#kgRing)" stroke-width="1.15" />
+              </svg>
+            </div>
+            <div class="welcome-brand-lockup">
+              <div class="welcome-brand-name">YEK <span>AI</span></div>
+              <div class="welcome-brand-tag">MODERN GELENEK • YAPAY ZEKÂ</div>
+            </div>
+            <h2>Merhaba! Ben YEK AI, nasıl yardımcı olabilirim?</h2>
+            <p class="welcome-desc">
+              Cerrahi fine-tune edilmiş <strong>Turkish-Gemma 9B</strong>, çoklu arama motorlu
+              <strong>Canlı Araştırma (RAG v5)</strong>, anlık araçlar, PDF/Link okuyucu ve
+              <strong>sesli sohbet (STT + TTS)</strong> emrinde.
+            </p>
+            <div class="starter-grid">
+              <button class="starter-card" data-prompt="Bugünkü en önemli güncel haberleri kısa maddelerle özetle.">
+                <span class="starter-icon">📰</span>
+                <div>
+                  <strong>Güncel haberleri özetle</strong>
+                  <span>Bugünün öne çıkan gündem başlıkları</span>
+                </div>
+              </button>
+              <button class="starter-card" data-prompt="Bir PDF veya metni nasıl analiz edebilirim? Örnek bir özetleme yaklaşımı anlat.">
+                <span class="starter-icon">📄</span>
+                <div>
+                  <strong>PDF veya metin analiz et</strong>
+                  <span>Belge özetleme ve kritik bilgi çıkarma</span>
+                </div>
+              </button>
+              <button class="starter-card" data-prompt="Python'da boş liste geldiğinde oluşan ZeroDivisionError hatasını nasıl güvenli şekilde çözerim? Kısa bir örnek kod yaz.">
+                <span class="starter-icon">🛠️</span>
+                <div>
+                  <strong>Kod hatası çöz</strong>
+                  <span>Hata ayıklama ve temiz çözüm örneği</span>
+                </div>
+              </button>
+              <button class="starter-card" data-prompt="Şu cümleyi doğal ve akıcı İngilizceye çevir: Yapay zekâ teknolojileri günlük işlerimizi hızla kolaylaştırıyor.">
+                <span class="starter-icon">🌐</span>
+                <div>
+                  <strong>Hızlı çeviri yap</strong>
+                  <span>Doğal Türkçe ↔ İngilizce anında çeviri</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alt Mesaj Yazma Alanı -->
+        <div class="composer-wrapper">
+          <button type="button" id="scrollBottomBtn" class="scroll-bottom-btn" aria-label="En alta in" title="En alta in">↓</button>
+          <!-- Yüklenen PDF/TXT Belgesi Şeridi -->
+          <div id="docBanner" class="doc-banner hidden">
+            <span id="docBannerText">📄 Belge yüklendi</span>
+            <button id="removeDocBtn" class="icon-btn small" title="Belgeyi kaldır">✕</button>
+          </div>
+
+          <!-- Ses Kaydı / STT Durum Şeridi -->
+          <div id="sttBanner" class="stt-banner hidden">
+            <span class="pulse-dot"></span>
+            <span id="sttBannerText">Dinleniyor...</span>
+          </div>
+
+          <!-- Düz HTTP'de Mikrofon İçin Tek Tık HTTPS / Ses Dosyası Yönlendirmesi -->
+          <div id="micHttpBanner" class="mic-http-banner hidden">
+            <span>🎙️ Canlı mikrofon tarayıcı gereği <strong>HTTPS</strong> ister:</span>
+            <div class="mic-http-actions">
+              <button type="button" id="switchHttpsBtn" class="mic-http-btn primary">🔒 HTTPS'e Geç (Canlı Mikrofon)</button>
+              <button type="button" id="fallbackAudioBtn" class="mic-http-btn">📂 Ses Dosyası Seç</button>
+              <button type="button" id="closeMicHttpBtn" class="icon-btn small" title="Kapat">✕</button>
+            </div>
+          </div>
+
+          <!-- Hızlı Şablon Açılır Menüsü -->
+          <div id="templatesPopover" class="templates-popover hidden">
+            <div class="tpl-header">
+              <span>⚡ Hızlı Prompt Şablonları</span>
+              <button type="button" id="closeTemplatesBtn" class="icon-btn small">✕</button>
+            </div>
+            <div class="tpl-grid">
+              <button type="button" class="tpl-item" data-tpl="Aşağıdaki metni ana hatlarıyla 5 kısa maddede özetle:\n\n">📝 Metni Özetle</button>
+              <button type="button" class="tpl-item" data-tpl="Aşağıdaki metni akademik, akıcı ve dil bilgisi kusursuz Türkçe ile yeniden düzenle:\n\n">🎓 Akademik Düzeltme</button>
+              <button type="button" class="tpl-item" data-tpl="Aşağıdaki kodu incele, olası hataları bul ve daha temiz/hızlı halini yaz:\n\n```python\n\n```">💻 Kod İncele & Hata Bul</button>
+              <button type="button" class="tpl-item" data-tpl="Şu matematik problemini adım adım, net açıklamayla çöz: ">🧮 Adım Adım Matematik</button>
+              <button type="button" class="tpl-item" data-tpl="Aşağıdaki metni doğal, günlük kullanıma uygun İngilizceye çevir:\n\n">🇬🇧 Doğal İngilizce Çeviri</button>
+              <button type="button" class="tpl-item" data-tpl="Şu konu hakkında kibar ve profesyonel bir e-posta taslağı yaz: ">📧 Profesyonel E-posta</button>
+            </div>
+          </div>
+
+          <div class="composer">
+            <input type="file" id="docFileInput" accept=".pdf,.txt,.md,.csv,.py" hidden />
+            <input type="file" id="audioFileInput" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden />
+            <input type="file" id="micCaptureInput" accept="audio/*" capture="microphone" hidden />
+
+            <button id="uploadDocBtn" class="tool-btn" data-tooltip="Dosya / PDF yükle" aria-label="Dosya veya PDF yükle">📎</button>
+            <button id="micBtn" class="tool-btn" data-tooltip="Mikrofonla sesli sor" aria-label="Mikrofonla sesli sor">🎙️</button>
+            <button id="uploadAudioBtn" class="tool-btn" data-tooltip="Ses dosyası yükle" aria-label="Ses dosyası yükle">📂</button>
+            <button id="templatesBtn" class="tool-btn" data-tooltip="Hızlı prompt şablonları" aria-label="Hızlı prompt şablonları">⚡</button>
+
+            <textarea
+              id="promptInput"
+              rows="1"
+              placeholder="Mesajını yaz, https:// linki yapıştır veya mikrofonla sor..."
+            ></textarea>
+
+            <select id="thinkingSelect" class="composer-think-select" title="Düşünme Düzeyi">
+              <option value="low">⚡ Düşük</option>
+              <option value="medium" selected>⚖️ Orta</option>
+              <option value="high">🧠 Yüksek</option>
+            </select>
+
+            <button id="sendBtn" class="send-btn" title="Gönder (Enter)">
+              <span id="sendBtnIcon">➤</span>
+            </button>
+          </div>
+          <div class="composer-hint">
+            İpucu: Mesaja <code>https://...</code> yapıştırırsan linki okur • 📎 ile PDF/TXT yükleyebilirsin • 🎙️/📂 ile sesli soru sorabilirsin.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEKME 2: FOTOĞRAF & VİDEO STÜDYOSU ================= -->
+      <section id="viewStudio" class="view">
+        <div class="studio-container">
+          <div class="studio-header">
+            <div>
+              <h2>🎨 Fotoğraf & Video Stüdyosu</h2>
+              <p>Tamamen tarayıcında çalışır — sunucuya sıfır yük, anında önizleme ve dışa aktarma.</p>
+            </div>
+            <div class="studio-subtabs">
+              <button class="subtab-btn active" data-studio="photo">🖼️ Fotoğraf Düzenleyici</button>
+              <button class="subtab-btn" data-studio="video">🎬 Video Düzenleyici</button>
+            </div>
+          </div>
+
+          <!-- FOTOĞRAF DÜZENLEYİCİ -->
+          <div id="studioPhoto" class="studio-panel active">
+            <div class="studio-workspace">
+              <div class="canvas-stage">
+                <div id="photoDropzone" class="dropzone">
+                  <div class="drop-icon">🖼️</div>
+                  <p><strong>Fotoğraf yüklemek için tıkla</strong> veya buraya sürükle</p>
+                  <span>PNG, JPG, WebP desteklenir</span>
+                  <input type="file" id="photoInput" accept="image/*" hidden />
+                </div>
+                <canvas id="photoCanvas" class="hidden"></canvas>
+              </div>
+
+              <div class="studio-controls">
+                <div class="control-group">
+                  <div class="group-title">Hızlı Filtreler</div>
+                  <div class="preset-grid">
+                    <button class="preset-btn" data-preset="original">Orijinal</button>
+                    <button class="preset-btn" data-preset="cinematic">Sinematik</button>
+                    <button class="preset-btn" data-preset="bw">Siyah-Beyaz</button>
+                    <button class="preset-btn" data-preset="vintage">Vintage</button>
+                    <button class="preset-btn" data-preset="vivid">Canlı</button>
+                    <button class="preset-btn" data-preset="cool">Soğuk</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Renk & Işık Ayarları</div>
+                  <div class="slider-item">
+                    <label>Parlaklık <span id="valBrightness">100%</span></label>
+                    <input type="range" id="fBrightness" min="30" max="200" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Kontrast <span id="valContrast">100%</span></label>
+                    <input type="range" id="fContrast" min="30" max="200" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Doygunluk <span id="valSaturate">100%</span></label>
+                    <input type="range" id="fSaturate" min="0" max="220" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Bulanıklık <span id="valBlur">0px</span></label>
+                    <input type="range" id="fBlur" min="0" max="12" value="0" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Sepia <span id="valSepia">0%</span></label>
+                    <input type="range" id="fSepia" min="0" max="100" value="0" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Siyah-Beyaz <span id="valGray">0%</span></label>
+                    <input type="range" id="fGray" min="0" max="100" value="0" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Renk Tonu <span id="valHue">0°</span></label>
+                    <input type="range" id="fHue" min="0" max="360" value="0" />
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Döndür & Kırp</div>
+                  <div class="action-grid">
+                    <button id="rotLeftBtn" class="ghost-btn">↺ 90° Sol</button>
+                    <button id="rotRightBtn" class="ghost-btn">↻ 90° Sağ</button>
+                    <button id="flipHBtn" class="ghost-btn">⇄ Yatay</button>
+                    <button id="flipVBtn" class="ghost-btn">⇅ Dikey</button>
+                    <button id="crop11Btn" class="ghost-btn">⬜ 1:1 Kare</button>
+                    <button id="crop169Btn" class="ghost-btn">▬ 16:9</button>
+                    <button id="crop45Btn" class="ghost-btn">📱 4:5 Dikey</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Metin / Filigran</div>
+                  <input type="text" id="photoText" class="text-input" placeholder="Fotoğrafa eklenecek metin..." />
+                  <div class="inline-row">
+                    <input type="color" id="photoTextColor" value="#ffffff" title="Metin Rengi" />
+                    <input type="range" id="photoTextSize" min="18" max="96" value="42" title="Yazı Boyutu" />
+                    <select id="photoTextPos" class="select-input compact">
+                      <option value="bottom">Alt</option>
+                      <option value="center">Orta</option>
+                      <option value="top">Üst</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Serbest Çizim Fırçası</div>
+                  <div class="inline-row">
+                    <button type="button" id="brushToggleBtn" class="ghost-btn">🖌️ Çizim: Kapalı</button>
+                    <input type="color" id="brushColor" value="#06b6d4" title="Fırça Rengi" />
+                    <input type="range" id="brushSize" min="2" max="28" value="6" title="Fırça Kalınlığı" />
+                  </div>
+                  <div class="inline-row" style="margin-top:6px;">
+                    <button type="button" id="brushUndoBtn" class="ghost-btn">↩️ Geri Al</button>
+                    <button type="button" id="brushClearBtn" class="ghost-btn">🧹 Çizimi Temizle</button>
+                  </div>
+                </div>
+
+                <div class="export-row">
+                  <button id="resetPhotoBtn" class="ghost-btn">♻️ Sıfırla</button>
+                  <button id="changePhotoBtn" class="ghost-btn">📁 Değiştir</button>
+                  <button id="dlPngBtn" class="primary-btn">⬇️ PNG İndir</button>
+                  <button id="dlJpgBtn" class="primary-btn">⬇️ JPG İndir</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VİDEO DÜZENLEYİCİ -->
+          <div id="studioVideo" class="studio-panel">
+            <div class="studio-workspace">
+              <div class="canvas-stage video-stage">
+                <div id="videoDropzone" class="dropzone">
+                  <div class="drop-icon">🎬</div>
+                  <p><strong>Video yüklemek için tıkla</strong> veya buraya sürükle</p>
+                  <span>MP4, WebM, MOV desteklenir</span>
+                  <input type="file" id="videoInput" accept="video/*" hidden />
+                </div>
+                <video id="videoEl" class="hidden" controls playsinline></video>
+                <canvas id="videoExportCanvas" class="hidden"></canvas>
+                <div id="videoExportStatus" class="export-status hidden"></div>
+              </div>
+
+              <div class="studio-controls">
+                <div class="control-group">
+                  <div class="group-title">Canlı Video Filtreleri</div>
+                  <div class="slider-item">
+                    <label>Parlaklık <span id="vValBright">100%</span></label>
+                    <input type="range" id="vBright" min="40" max="180" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Kontrast <span id="vValContrast">100%</span></label>
+                    <input type="range" id="vContrast" min="40" max="180" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Doygunluk <span id="vValSat">100%</span></label>
+                    <input type="range" id="vSat" min="0" max="200" value="100" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Siyah-Beyaz <span id="vValGray">0%</span></label>
+                    <input type="range" id="vGray" min="0" max="100" value="0" />
+                  </div>
+                  <div class="slider-item">
+                    <label>Sepia <span id="vValSepia">0%</span></label>
+                    <input type="range" id="vSepia" min="0" max="100" value="0" />
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Hız & Kırpma (Trim)</div>
+                  <label class="control-label" for="videoSpeed">Oynatma Hızı</label>
+                  <select id="videoSpeed" class="select-input">
+                    <option value="0.5">0.5x (Yavaş)</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1.0x (Normal)</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x (Hızlı)</option>
+                    <option value="2">2.0x (Çok Hızlı)</option>
+                  </select>
+
+                  <div class="trim-grid">
+                    <div>
+                      <label class="control-label">Başlangıç (sn)</label>
+                      <input type="number" id="trimStart" class="text-input" value="0" min="0" step="0.5" />
+                    </div>
+                    <div>
+                      <label class="control-label">Bitiş (sn)</label>
+                      <input type="number" id="trimEnd" class="text-input" value="10" min="0.5" step="0.5" />
+                    </div>
+                  </div>
+                  <div class="inline-row" style="margin-top:6px;">
+                    <button id="playTrimBtn" class="ghost-btn" style="flex:1;">▶️ Aralığı Oynat</button>
+                    <button id="videoMuteBtn" class="ghost-btn" title="Video Sesini Aç/Kapat">🔊 Ses Açık</button>
+                  </div>
+                  <input type="text" id="videoWatermark" class="text-input" placeholder="Video filigran metni (opsiyonel)..." style="margin-top:8px;" />
+                  <button id="resetVideoBtn" class="ghost-btn full-width" style="margin-top:6px;">♻️ Video Ayarlarını Sıfırla</button>
+                </div>
+
+                <div class="control-group">
+                  <div class="group-title">Kare Yakala & Dışa Aktar</div>
+                  <div class="export-row">
+                    <button id="snapFrameBtn" class="ghost-btn">📸 Kare İndir (PNG)</button>
+                    <button id="sendFrameToPhotoBtn" class="ghost-btn">🖼️ Foto Editöre Al</button>
+                    <button id="changeVideoBtn" class="ghost-btn">📁 Video Değiştir</button>
+                    <button id="exportVideoBtn" class="primary-btn">🎬 Klibi Kaydet (WebM)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- YEK AI Hakkında & Mimari Modalı -->
+  <div id="aboutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-brand">
+          <div class="brand-logo" style="width:44px;height:44px;">
+            <svg class="yek-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="YEK AI Karagöz Amblemi">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kgBg)" />
+              <circle cx="32" cy="32" r="27" fill="none" stroke="url(#kgRing)" stroke-width="2.1" />
+              <circle cx="32" cy="32" r="23.5" fill="none" stroke="rgba(34,211,238,0.25)" stroke-width="0.9" stroke-dasharray="3 3" />
+              <path d="M15.5 25 C16.5 13, 33 8.5, 48.5 15 C45 20.5, 34.5 23.5, 15.5 25 Z" fill="url(#kgCrimson)" />
+              <path d="M17 23.8 C24 16.5, 38 14.5, 50 18.5 C44 23.5, 31 25.5, 17 23.8 Z" fill="url(#kgGold)" />
+              <path d="M21.5 16.2 C29 11.8, 39.5 11.8, 46.8 15.6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+              <polygon points="48.5,12.5 51,15 48.5,17.5 46,15" fill="#fde047" />
+              <path d="M19 26.5 L42.5 25 C46.5 27.5, 49 32.5, 45.2 36.2 C47.5 39, 44 44.5, 36.5 46 C27.5 47.5, 20.5 42.5, 19 34.5 Z" fill="url(#kgFace)" />
+              <path d="M27.5 30.2 C31 27.2, 39 27.2, 42.2 30.8" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="35" cy="33.2" r="5.3" fill="#090d16" />
+              <circle cx="35" cy="33.2" r="3" fill="none" stroke="#22d3ee" stroke-width="1.35" />
+              <circle cx="36.6" cy="31.5" r="1.45" fill="#fde047" />
+              <circle cx="33.2" cy="34.8" r="0.7" fill="#ffffff" />
+              <path d="M21.5 40.5 C23.5 51.5, 36.5 55.5, 47.5 46.5 C41.5 48.2, 33 47.5, 27 41.5 Z" fill="url(#kgBeard)" stroke="url(#kgRing)" stroke-width="1.15" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="aboutTitle">YEK AI — Operasyonel Yapay Zekâ Asistanı</h3>
+            <p class="modal-sub">Türk Hava Kurumu Üniversitesi • YZO 205 Dönem Sonu Projesi</p>
+          </div>
+        </div>
+        <button type="button" id="closeAboutBtn" class="icon-btn small" title="Kapat">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="arch-flow">
+          <span class="arch-node">🌐 Tarayıcı (HTTP:80)</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node">🪶 Apache Reverse Proxy</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node">💻 Konteyner 2: YEK Web UI</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node">🧠 Konteyner 1: 9B LLM + RAG</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-item">
+            <strong>🧬 Özel Fine-Tune Model</strong>
+            <span><code>ytu-ce-cosmos/Turkish-Gemma-9b-v0.1</code> üzerine cerrahi QLoRA eğitimi ve 4-bit <code>Q4_K_M</code> GGUF sıkıştırma (Hugging Face: <code>yekaragoz/turkish-gemma-9b-yzo205-gguf</code>).</span>
+          </div>
+          <div class="about-item">
+            <strong>🔎 Canlı Derin RAG v5.1</strong>
+            <span>Çoklu arama motoru + tam Wikipedia tablo analizi, canlı hava durumu, anlık döviz kuru, PDF/TXT ve <code>https://</code> link okuyucu.</span>
+          </div>
+          <div class="about-item">
+            <strong>🧮 Kesin Matematik & Düşünme</strong>
+            <span><code>200!</code> (375 basamak) dâhil sınırsız basamaklı sembolik matematik motoru + 3 kademeli Düşünme Düzeyi & açılır Chain-of-Thought çekmecesi.</span>
+          </div>
+          <div class="about-item">
+            <strong>🎙️ Ses (STT/TTS) & Stüdyo</strong>
+            <span>Whisper ile sesli soru (+10), Neural sesli okuma (+10), 8 dilde anlık çeviri ve sunucuya 0 MB yük bindiren tarayıcı Fotoğraf & Video Stüdyosu.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parlaklık Kısma Katmanı (Aydınlık/Karanlık Göz Koruması) -->
+  <div id="dimOverlay" class="dim-overlay"></div>
+
+  <!-- Toast Bildirim -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js?v=25"></script>
+</body>
+</html>
