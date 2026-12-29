@@ -3,9 +3,9 @@
 **Türk Hava Kurumu Üniversitesi — YZO 205 Operasyonel Yapay Zekâ** dersi kapsamında geliştirilen, **QLoRA ile ince ayar (fine-tune) yapılmış `Turkish-Gemma-9B` (GGUF Q4_K_M)** tabanlı, **canlı çoklu kaynak RAG**, **sesli soru (STT)** ve **sesli yanıt (TTS)** özellikli, Docker konteynerleri ile **AWS EC2 + Apache (Port 80)** üzerinde yayınlanan tam kapsamlı yapay zekâ sohbet uygulaması.
 
 - **Öğrenci:** Yusuf Efe Karagöz (`250563004`)
-- **Hugging Face Modeli:** [yekaragoz/turkish-gemma-9b-yzo205-gguf](https://huggingface.co/yekaragoz/turkish-gemma-9b-yzo205-gguf)
-- **Docker Hub (Backend / LLM API):** `yekaragoz/yzo205-llm-api:v2`
-- **Docker Hub (Frontend / Web UI):** `yekaragoz/yzo205-web-ui:v2`
+- **Hugging Face Modeli:** https://huggingface.co/yekaragoz/turkish-gemma-9b-yzo205-gguf
+- **Docker Hub (Backend / LLM API):** https://hub.docker.com/r/yekaragoz/yzo205-llm-api (`yekaragoz/yzo205-llm-api:v2`)
+- **Docker Hub (Frontend / Web UI):** https://hub.docker.com/r/yekaragoz/yzo205-web-ui (`yekaragoz/yzo205-web-ui:v2`)
 
 ---
 

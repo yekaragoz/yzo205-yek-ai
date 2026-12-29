@@ -32,9 +32,10 @@ checkpoints/
 adapters/
 merged_model*/
 
-# Yerel geliştirme kısayolları ve basılı rapor çıktıları
+# Yerel geliştirme kısayolları ve basılı rapor/çalışma çıktıları
 Dockerfile.fast
 YZO205_Proje_Raporu_*
+YZO205_Sozlu_Sinav_*
 *.log
 .DS_Store
 Thumbs.db
