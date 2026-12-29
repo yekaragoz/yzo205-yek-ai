@@ -33,6 +33,7 @@ from rag_engine import (
     get_today_str,
     has_emoji_spam,
     is_fast_greeting,
+    is_runaway_allcaps,
     retrieve_context,
     sanitize_chat_messages,
 )
@@ -416,13 +417,13 @@ def _prepare_generation(req: ChatRequest):
         "est_tokens": max(1, round(len(prompt) / 3.8)),
     }
 
-    # Dinamik temperature: RAG aktifken 0.25, normal günlük sohbette 0.65
+    # Dinamik temperature: RAG aktifken 0.25, normal günlük sohbette 0.55 (doğal + sıfır büyük-harf sapması)
     if req.temperature is not None:
         temp = req.temperature
     elif context:
         temp = 0.25
     else:
-        temp = 0.65
+        temp = 0.55
 
     return prompt, max_tokens, temp, sources, meta, lang, level, use_cot, bool(context)
 
@@ -548,7 +549,7 @@ async def chat(req: ChatRequest):
             thought_text = clean_model_reply(raw_reply[:ci])
             raw_reply = raw_reply[ci + clen :].lstrip("\n")
 
-    reply = clean_model_reply(raw_reply)
+    reply = clean_model_reply(raw_reply, lang=lang)
     if exact_prefix:
         reply = f"{exact_prefix}\n\n{reply}".strip()
     meta["rag_s"] = rag_s
@@ -655,6 +656,7 @@ async def chat_stream(req: ChatRequest, request: Request):
             thought_raw = ""
             accumulated = ""
             sent_len = 0
+            caps_guard_active: Optional[bool] = None
 
             t_llm0 = time.time()
             client = _get_http_client()
@@ -724,6 +726,16 @@ async def chat_stream(req: ChatRequest, request: Request):
                                 after = thought_raw[ci + clen :].lstrip("\n")
                                 if after:
                                     accumulated += after
+                                    if caps_guard_active is None:
+                                        alphas_so_far = [ch for ch in accumulated if ch.isalpha()]
+                                        if any(ch.islower() for ch in alphas_so_far):
+                                            caps_guard_active = False
+                                        elif len(alphas_so_far) >= 16:
+                                            caps_guard_active = is_runaway_allcaps(accumulated)
+                                        elif len(alphas_so_far) >= 4:
+                                            continue
+                                    if caps_guard_active:
+                                        continue
                                     safe_end = _safe_flush_index(accumulated, sent_len, stop_prefixes=active_stop_prefixes)
                                     if safe_end > sent_len:
                                         to_send = accumulated[sent_len:safe_end]
@@ -755,11 +767,23 @@ async def chat_stream(req: ChatRequest, request: Request):
                             closing_cut = _find_closing_cut_index(accumulated, sent_len)
                             if closing_cut >= 0:
                                 accumulated = accumulated[:closing_cut].rstrip()
-                                if len(accumulated) > sent_len:
+                                if not caps_guard_active and len(accumulated) > sent_len:
                                     to_send = accumulated[sent_len:]
                                     sent_len = len(accumulated)
                                     yield f"event: token\ndata: {json.dumps({'text': to_send}, ensure_ascii=False)}\n\n"
                                 break
+                            # Büyük-harf kilitlenmesi koruması: normal küçük harf içeren yanıtlarda 0ms gecikme;
+                            # yalnızca tamamen BÜYÜK HARF başlayan nadir durumlarda kısa bekleyip akış sonunda düzgün harfle gönderir
+                            if caps_guard_active is None:
+                                alphas_so_far = [ch for ch in accumulated if ch.isalpha()]
+                                if any(ch.islower() for ch in alphas_so_far):
+                                    caps_guard_active = False
+                                elif len(alphas_so_far) >= 16:
+                                    caps_guard_active = is_runaway_allcaps(accumulated)
+                                elif len(alphas_so_far) >= 4:
+                                    continue
+                            if caps_guard_active:
+                                continue
                             safe_end = _safe_flush_index(accumulated, sent_len, stop_prefixes=active_stop_prefixes)
                             if safe_end > sent_len:
                                 to_send = accumulated[sent_len:safe_end]
@@ -791,7 +815,7 @@ async def chat_stream(req: ChatRequest, request: Request):
             if in_thinking:
                 accumulated = thought_raw
 
-            final_clean = clean_model_reply(accumulated)
+            final_clean = clean_model_reply(accumulated, lang=lang)
             if len(final_clean) > sent_len:
                 rem = final_clean[sent_len:]
                 yield f"event: token\ndata: {json.dumps({'text': rem}, ensure_ascii=False)}\n\n"

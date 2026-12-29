@@ -226,7 +226,8 @@ URL_PATTERN = re.compile(r"(https?://[^\s<>\"']+)", re.IGNORECASE)
 
 SELF_OR_META_CHAT_RE = re.compile(
     r"\b(sen\s+kimsin|kendini\s+tanıt|adın\s+ne(?:dir)?|ismin\s+ne(?:dir)?|senin\s+adın|senin\s+ismin|"
-    r"who\s+are\s+you|what\s+is\s+your\s+name|introduce\s+yourself|"
+    r"hangi\s+model\w*|hangi\s+yapay\s+zeka|seni\s+kim\s+(?:yaptı|yapti|geliştirdi|gelistirdi|eğitti|egitti)|"
+    r"who\s+are\s+you|what\s+is\s+your\s+name|which\s+model|what\s+model|introduce\s+yourself|"
     r"seni\s+sev\w*|seni\s+likel\w*|seni\s+beğen\w*|seni\s+begen\w*|"
     r"atıyorsun|atiyorsun|yazıyorsun|yaziyorsun|gönderiyorsun|gonderiyorsun|söylüyorsun|soyluyorsun|"
     r"konuşuyorsun|konusuyorsun|saçmalıyorsun|sacmaliyorsun|kafayı\s+yedin|kafayi\s+yedin)\b",
@@ -5580,7 +5581,73 @@ ROBOTIC_OPENER_RE = re.compile(
 )
 
 
-def clean_model_reply(reply: str) -> str:
+_ALLCAPS_PRESERVE_TERMS = (
+    (r"\byek\s+a[ıi]\b", "YEK AI"),
+    (r"\bturkish[- ]gemma[- ]?9b\b", "Turkish-Gemma-9B"),
+    (r"\bgemma[- ]?9b\b", "Gemma-9B"),
+    (r"\bgemma\b", "Gemma"),
+    (r"\bqlora\b", "QLoRA"),
+    (r"\bgguf\b", "GGUF"),
+    (r"\bfastapi\b", "FastAPI"),
+    (r"\bsqlite\b", "SQLite"),
+    (r"\bdocker\b", "Docker"),
+    (r"\btürkiye\b", "Türkiye"),
+    (r"\b(ai|llm|api|rag|stt|tts|aws|ec2|sql|http|https|url|pdf|txt|html|css|cpu|gpu|ram|ts[iı]|trt|tl|usd|eur|gbp|tbmm|thkü|ytü|abd|ab|nato|nasa|uefa|fifa|tff)\b", None),
+)
+
+
+def is_runaway_allcaps(text: str) -> bool:
+    """Kod bloğu dışında metnin tamamına yakını BÜYÜK HARF kilitlenmesine girdiyse True döner."""
+    s = (text or "").strip()
+    if not s or "```" in s:
+        return False
+    alphas = [ch for ch in s if ch.isalpha()]
+    if len(alphas) < 14:
+        return False
+    upper_count = sum(1 for ch in alphas if ch.isupper())
+    return (upper_count / len(alphas)) >= 0.85
+
+
+def normalize_all_caps_text(text: str, lang: str = "tr") -> str:
+    """Büyük harf kilitlenmesine giren model çıktısını Türkçe/İngilizce doğal cümle düzenine çevirir."""
+    if not is_runaway_allcaps(text):
+        return text
+    if lang == "en":
+        low = text.lower()
+    else:
+        low = text.replace("İ", "i").replace("I", "ı").lower()
+
+    # Cümle ve satır başlarını büyük harf yap
+    chars = list(low)
+    cap_next = True
+    for i, ch in enumerate(chars):
+        if cap_next and ch.isalpha():
+            if lang != "en" and ch == "i":
+                chars[i] = "İ"
+            elif lang != "en" and ch == "ı":
+                chars[i] = "I"
+            else:
+                chars[i] = ch.upper()
+            cap_next = False
+        elif ch in ".!?\n":
+            cap_next = True
+    fixed = "".join(chars)
+
+    # Kısaltma ve özel marka adlarını doğru büyük/küçük harfle geri koru
+    for pat, repl in _ALLCAPS_PRESERVE_TERMS:
+        if repl is not None:
+            fixed = re.sub(pat, repl, fixed, flags=re.IGNORECASE)
+        else:
+            def _upper_acr(m: re.Match) -> str:
+                tok = m.group(0)
+                if tok.lower() in ("tsi", "tsı"):
+                    return "TSİ"
+                return tok.upper()
+            fixed = re.sub(pat, _upper_acr, fixed, flags=re.IGNORECASE)
+    return fixed
+
+
+def clean_model_reply(reply: str, lang: str = "tr") -> str:
     text = (reply or "").strip()
     text = re.sub(r"</?(?:think|dusunce|düşünce)>", "", text, flags=re.IGNORECASE).strip()
     for turn_m in TURN_STOP_MARKERS:
@@ -5633,6 +5700,7 @@ def clean_model_reply(reply: str) -> str:
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     text = re.sub(r"(?:\n+[ \t]*[-*_]{3,}[ \t]*)+$", "", text).strip()
     text = re.sub(r"(\n\s*\*\*\s*)+$", "", text).strip()
+    text = normalize_all_caps_text(text, lang=lang)
     return text
 
 
@@ -5674,9 +5742,11 @@ def sanitize_chat_messages(
             continue
         if not cleaned and role != "user":
             continue
-        # Eski asistan mesajlarından imza/dipnot sızıntılarını temizle
+        # Eski asistan mesajlarından imza/dipnot sızıntılarını ve büyük-harf kilitlenmesini temizle
         if role == "assistant":
             content = SIGNATURE_LINE_RE.sub("", content).strip()
+            if is_runaway_allcaps(content):
+                content = normalize_all_caps_text(content, lang=detect_language(content))
             if not content:
                 continue
         # Aktif son kullanıcı mesajı HARİÇ geçmişteki tüm user/assistant mesajlarını karakter sınırıyla kırp -> CPU prefill koruması!
@@ -5753,7 +5823,7 @@ def build_system_prompt(
     mode_hint = (MODE_INSTRUCTIONS_TR if lang == "tr" else MODE_INSTRUCTIONS_EN).get(mode, "")
     think_hint = (THINK_INSTRUCTIONS_TR if lang == "tr" else THINK_INSTRUCTIONS_EN).get(level, "")
     base = (
-        "Sen YEK AI'sın. Kullanıcının dilinde (Türkçe soruya Türkçe, İngilizce soruya yalnızca İngilizce) ve üslubunda 1–3 cümleyle cevap ver; robotik kalıp (\"Hoş duyduk\", \"Başka konuda yardımcı olabilir miyim?\"), [KAYNAKLAR] etiketi ve site adı yazma.\n"
+        "Sen Turkish-Gemma-9B tabanlı YEK AI'sın. Kullanıcının dilinde (Türkçe soruya Türkçe, İngilizce soruya yalnızca İngilizce) ve üslubunda normal büyük/küçük harfle 1–3 cümlede cevap ver; tümü büyük harf, robotik kalıp (\"Hoş duyduk\", \"Başka konuda yardımcı olabilir miyim?\"), [KAYNAKLAR] etiketi ve site adı yazma.\n"
         "- Hata düzeltilirse kabul et; net bilgi yoksa bunu sorunun dilinde doğal şekilde belirt.\n"
         "- Kaynaklardaki yarım cümleleri veya başka yer/tesise ait detayları kopyalama; yalnızca sorulan konunun net temel bilgisini sorunun dilinde doğal özetle."
     )
