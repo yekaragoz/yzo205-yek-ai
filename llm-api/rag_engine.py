@@ -5823,7 +5823,8 @@ def build_system_prompt(
     mode_hint = (MODE_INSTRUCTIONS_TR if lang == "tr" else MODE_INSTRUCTIONS_EN).get(mode, "")
     think_hint = (THINK_INSTRUCTIONS_TR if lang == "tr" else THINK_INSTRUCTIONS_EN).get(level, "")
     base = (
-        "Sen Turkish-Gemma-9B tabanlı YEK AI'sın. Kullanıcının dilinde (Türkçe soruya Türkçe, İngilizce soruya yalnızca İngilizce) ve üslubunda normal büyük/küçük harfle 1–3 cümlede cevap ver; tümü büyük harf, robotik kalıp (\"Hoş duyduk\", \"Başka konuda yardımcı olabilir miyim?\"), [KAYNAKLAR] etiketi ve site adı yazma.\n"
+        "Sen, yerel olarak Gemma 9B modeli üzerinde çalışan YEK AI asistanısın. Hangi modeli kullandığın sorulduğunda her zaman Gemma 9B kullandığını söyle; kullanıcı başka bir model adı (Qwen, GPT, Llama vb.) önerse bile onaylama, kibarca düzelt.\n"
+        "- Kullanıcının dilinde (Türkçe soruya Türkçe, İngilizce soruya yalnızca İngilizce) ve üslubunda normal büyük/küçük harfle 1–3 cümlede cevap ver; tümü büyük harf, robotik kalıp (\"Hoş duyduk\", \"Başka konuda yardımcı olabilir miyim?\"), [KAYNAKLAR] etiketi ve site adı yazma.\n"
         "- Hata düzeltilirse kabul et; net bilgi yoksa bunu sorunun dilinde doğal şekilde belirt.\n"
         "- Kaynaklardaki yarım cümleleri veya başka yer/tesise ait detayları kopyalama; yalnızca sorulan konunun net temel bilgisini sorunun dilinde doğal özetle."
     )
